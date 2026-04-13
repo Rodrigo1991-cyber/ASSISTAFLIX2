@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBrasil Lite</title>
+    <style>
+        /* Estilos Base (conforme seu print) */
+        body { background-color: #000; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; text-align: center; }
+        header { background-color: #cc0000; padding: 15px 0; font-weight: bold; font-size: 1.4rem; box-shadow: 0 4px 10px rgba(0,0,0,0.7); }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        h2 { color: #ff3333; font-size: 1.2rem; margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .grade-filmes { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px; }
+        
+        /* O Card do Filme */
+        .card { background-color: #111; border-radius: 12px; width: 220px; padding: 12px; border: 1px solid #222; transition: 0.3s; cursor: pointer; position: relative; }
+        .card:hover { border-color: #ff0000; transform: translateY(-5px); }
+        
+        /* Área da Capa / Vídeo (com lazy-load) */
+        .media-box { 
+            width: 100%; 
+            height: 300px; 
+            background-color: #050505; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            position: relative;
+        }
+
+        .capa-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        /* Player oculto e com Lazy-load manual */
+        .video-iframe { 
+            display: none; /* Começa oculto */
+            width: 100%; 
+            height: 100%; 
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .titulo { font-size: 1.1rem; margin: 15px 0; font-weight: bold; }
+        .btn-assistir { background-color: #ff0000; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; }
+
+        footer { margin-top: 80px; padding: 20px; font-size: 0.8rem; color: #444; border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+    <header>🎬 CineBrasil Lite</header>
+
+    <div class="container">
+        
+        <h2>🏁 Animação</h2>
+        
+        <div class="grade-filmes">
+            <div class="card" onclick="playVideo(this)">
+                <div class="media-box">
+                    <img src="capa.jpg" alt="Dragon Ball" class="capa-img" loading="lazy">
+                    
+                    <iframe class="video-iframe" data-src="https://myvidplay.com/e/qyg7ydgnehyj" allowfullscreen></iframe>
+                </div>
+                <div class="titulo">Dragon Ball</div>
+                <button class="btn-assistir">ASSISTIR</button>
+            </div>
+            
+            <div class="card">
+                <div class="media-box">
+                    <div style="padding-top: 130px; color: #333;">Link em breve</div>
+                </div>
+                <div class="titulo" style="color: #555;">Silent Hill</div>
+                <button class="btn-assistir" style="background: #222; cursor: not-allowed;">INDISPONÍVEL</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>CineBrasil Lite © 2026</footer>
+
+    <script>
+        // Esta função MELHORA A DEMORA E O TRAVAMENTO
+        function playVideo(card) {
+            const img = card.querySelector('.capa-img');
+            const video = card.querySelector('.video-iframe');
+            const botao = card.querySelector('.btn-assistir');
+            
+            // 1. CARREGAMENTO SOB DEMANDA: Pegamos o link real do vídeo só agora!
+            // Isso impede que o navegador carregue o player do MyVidPlay no início.
+            if (!video.src && video.dataset.src) {
+                video.src = video.dataset.src;
+            }
+
+            // 2. Transição visual suave
+            img.style.opacity = '0'; // Imagem fade-out
+            
+            // Pequeno delay para a imagem sumir e o vídeo aparecer já com a URL
+            setTimeout(() => {
+                img.style.display = 'none';
+                botao.style.display = 'none';
+                video.style.display = 'block';
+            }, 300); // 300ms é o tempo da animação de opacidade
+        }
+    </script>
+
+</body>
+</html>   }
+    </script>
+
+</body>
+</html>
